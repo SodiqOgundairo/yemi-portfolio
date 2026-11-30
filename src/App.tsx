@@ -103,7 +103,7 @@ export default function App() {
             Design and engineering are one job.
           </h2>
           <p data-reveal className="max-w-md text-lead leading-relaxed text-ghost">
-            A decade in design, four years shipping the code behind it. The handoff
+            A decade in design, six years shipping the code behind it. The handoff
             never happens because there is nobody to hand off to.
           </p>
         </Station>
