@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { supabase, type Project as P } from "../lib/supabase";
 import { renderBody, disciplinesOf, readingLabel } from "../lib/markdown";
 import { cldUrl } from "../lib/cloudinary";
+import { CoverPlaceholder } from "../ui/CoverPlaceholder";
 
 export type Img = { id: string; url: string; caption: string | null; sort: number };
 
@@ -129,11 +130,11 @@ export function ProjectView({ p, imgs, onWork }: { p: P; imgs: Img[]; onWork: ()
           </dl>
         )}
 
-        {p.cover_url && (
-          <figure className="mt-16 overflow-hidden border border-edge bg-ash">
-            <img src={cldUrl(p.cover_url, { w: 1600 })} alt="" className="w-full" />
-          </figure>
-        )}
+        <figure className="mt-16 overflow-hidden border border-edge bg-ash">
+          {p.cover_url
+            ? <img src={cldUrl(p.cover_url, { w: 1600 })} alt="" className="w-full" />
+            : <CoverPlaceholder project={p} />}
+        </figure>
 
         {p.body && <div className="prose-case mt-16 max-w-2xl">{renderBody(p.body)}</div>}
 

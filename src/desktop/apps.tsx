@@ -6,6 +6,7 @@ import { MacIcon } from "../mac/icons";
 import { YaruIcon } from "../ubuntu/icons";
 import { FluentIcon } from "../win/icons";
 import { cldUrl } from "../lib/cloudinary";
+import { CoverPlaceholder } from "../ui/CoverPlaceholder";
 
 const EMAIL = "ogundairosodiq954@gmail.com";
 
@@ -320,9 +321,7 @@ function Preview({ p, openable, onOpen }: { p: Project; openable: boolean; onOpe
       {p.cover_url ? (
         <img src={cldUrl(p.cover_url, { w: 440 })} alt="" className="aspect-[8/5] w-full rounded-[6px] bg-white/[0.04] object-contain" />
       ) : (
-        <span className="grid aspect-[8/5] w-full place-items-center rounded-[6px] bg-white/[0.05] text-[11px] text-white/25">
-          No preview
-        </span>
+        <CoverPlaceholder project={p} className="rounded-[6px]" />
       )}
       <p className="text-center text-[13px] font-medium leading-tight text-white">{p.title}</p>
 
@@ -399,8 +398,10 @@ export function Reader({ slug }: { slug: string }) {
       {/* Was h-[190px] + object-cover, which showed a 38% horizontal band
           of the screenshot and cut off both the nav and the product shot.
           Bounded height with contain keeps the whole capture readable. */}
-      {p.cover_url && (
+      {p.cover_url ? (
         <img src={cldUrl(p.cover_url, { w: 1000 })} alt="" className="max-h-[340px] w-full bg-white/[0.04] object-contain" />
+      ) : (
+        <div className="mx-auto max-w-[544px]"><CoverPlaceholder project={p} /></div>
       )}
       <div className="mx-auto max-w-[62ch] px-7 py-8">
         <p className="text-[11px] uppercase tracking-[0.18em] text-white/40">

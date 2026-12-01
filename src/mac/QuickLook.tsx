@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { type Project } from "../lib/supabase";
 import { disciplinesOf } from "../lib/markdown";
 import { cldUrl } from "../lib/cloudinary";
+import { CoverPlaceholder } from "../ui/CoverPlaceholder";
 
 /* Quick Look. Space opens it on the selected item, space or escape closes it,
    and it never navigates: the whole point is to look without committing, which
@@ -47,9 +48,7 @@ export default function QuickLook({
             /* contain: a Quick Look that crops the page defeats the point of looking */
             <img src={cldUrl(project.cover_url, { w: 960 })} alt="" className="max-h-[300px] w-full bg-white/[0.04] object-contain" />
           ) : (
-            <div className="grid h-[130px] place-items-center bg-white/[0.04] text-[12px] text-white/30">
-              No preview image
-            </div>
+            <div className="mx-auto max-w-[480px]"><CoverPlaceholder project={project} /></div>
           )}
           <div className="px-5 py-4 text-[13px]">
             <p className="text-[11px] uppercase tracking-[0.16em] text-white/40">

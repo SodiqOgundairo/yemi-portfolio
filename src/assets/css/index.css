@@ -313,3 +313,20 @@
   background-image: url(/scene/grain.png); background-size: 64px 64px;
   opacity: .12; mix-blend-mode: overlay; pointer-events: none;
 }
+
+/* CoverPlaceholder: the stand-in for a project with no cover. Tokens only. */
+.cover-placeholder {
+  background-color: var(--color-ash);
+  background-image:
+    radial-gradient(ellipse 70% 60% at 50% 45%, color-mix(in srgb, var(--color-ice) 7%, transparent), transparent 70%),
+    linear-gradient(var(--color-edge) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-edge) 1px, transparent 1px);
+  background-size: 100% 100%, 8% 12.8%, 8% 12.8%;
+  background-position: center, center, center;
+  box-shadow: inset 0 0 0 1px var(--color-edge);
+}
+.cover-placeholder::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 35%, var(--color-ash) 95%);
+}
+.cover-placeholder > * { position: relative; z-index: 1; }
