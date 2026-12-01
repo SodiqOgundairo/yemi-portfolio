@@ -527,12 +527,11 @@ function AboutList({ rows, onEdit, onChanged, onError }: {
 }) {
   const live = rows.filter((r) => r.published);
   /* The landing headline is hand-written copy, not derived, so it can go
-     stale the moment a role or a country is added here. Surfacing the two
-     numbers it asserts makes that impossible to miss. */
+     stale the moment a country is added here. Surfacing the number
+     it asserts makes that impossible to miss. */
   const countries = countCountries(
     rows.filter((r) => r.kind === "experience" && r.published).map((r) => r.meta),
   );
-  const roles = live.filter((r) => r.kind === "experience").length;
 
   return (
     <>
@@ -542,10 +541,9 @@ function AboutList({ rows, onEdit, onChanged, onError }: {
         landing page and all three desktops.
       </p>
       <p className="hud mb-10 leading-relaxed">
-        Landing headline claims {spell(HEADLINE_CLAIM.countries).toLowerCase()} countries and{" "}
-        {spell(HEADLINE_CLAIM.teams).toLowerCase()} teams. Live data: {countries}{" "}
-        {countries === 1 ? "country" : "countries"}, {roles} {roles === 1 ? "role" : "roles"}.
-        {(countries !== HEADLINE_CLAIM.countries || roles !== HEADLINE_CLAIM.teams) && (
+        Landing headline claims {spell(HEADLINE_CLAIM.countries).toLowerCase()} countries. Live data:{" "}
+        {countries} {countries === 1 ? "country" : "countries"}.
+        {countries !== HEADLINE_CLAIM.countries && (
           <span className="text-red-400"> Update HEADLINE_CLAIM in src/lib/claims.ts.</span>
         )}
       </p>

@@ -6,7 +6,10 @@
 /* `trained` is a FLOOR, not a count: the CV and the teaching row both say
    "500+". The headline must read "more than five hundred", never a bare
    "five hundred", which claims an exact figure nobody can stand behind. */
-export const HEADLINE_CLAIM = { countries: 4, teams: 7, trained: 500 };
+/* No team count, on purpose (Yemi, 01/12/2026): it was just the number of
+   experience rows, which undercounts the teams he has worked in and went stale
+   whenever a role was added. Only claims that hold as floors belong here. */
+export const HEADLINE_CLAIM = { countries: 4, trained: 500 };
 
 const ONES = [
   "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine",

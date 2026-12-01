@@ -33,7 +33,7 @@ export default function AboutMe() {
               deliberately NOT the decade/four-years line from Act I: it says
               the thing nothing else on the page says. */}
           <h2 data-reveal className="display max-w-3xl text-section">
-            {spell(HEADLINE_CLAIM.countries)} countries. {spell(HEADLINE_CLAIM.teams)} teams. More than {spell(HEADLINE_CLAIM.trained).toLowerCase()} people trained.
+            {spell(HEADLINE_CLAIM.countries)} countries. Several industries, multiple teams. More than {spell(HEADLINE_CLAIM.trained).toLowerCase()} people trained.
           </h2>
           {summary?.items.slice(0, 2).map((para, i) => (
             <p key={i} data-reveal className="max-w-2xl text-lead leading-relaxed text-ghost">
